@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>制作提案書｜myteams コーポレートサイト刷新</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --v:   #7C3AED;
+  --f:   #EC4899;
+  --c:   #06B6D4;
+  --g:   linear-gradient(135deg, #7C3AED, #EC4899, #06B6D4);
+  --g2:  linear-gradient(135deg, #06B6D4, #7C3AED);
+  --dark:#0A0614;
+  --dark2:#110A1F;
+  --white:#FFFFFF;
+  --off: #F8F6FF;
+  --border:rgba(124,58,237,0.15);
+  --mid: #6B7280;
+  --grot:'Space Grotesk', 'Noto Sans JP', sans-serif;
+  --sans:'Noto Sans JP', sans-serif;
+  --ph:  clamp(20px,5vw,72px);
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--dark); color: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+/* ===== META BAR ===== */
+.metabar {
+  background: rgba(10,6,20,0.95); backdrop-filter: blur(12px);
+  padding: 10px var(--ph); display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid rgba(124,58,237,0.2);
+  position: sticky; top: 0; z-index: 100;
+}
+.metabar-brand { font-family: var(--grot); font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); }
+.metabar-brand em { background: var(--g); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: normal; }
+.metabar-right { display: flex; gap: 24px; }
+.metabar-item { display: flex; flex-direction: column; gap: 1px; text-align: right; }
+.metabar-label { font-size: 8px; color: rgba(255,255,255,0.25); letter-spacing: 0.14em; text-transform: uppercase; }
+.metabar-val { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.6); }
+
+/* ===== ANATOMY: 参考サイト解剖 ===== */
+.anatomy { padding: clamp(72px,9vw,112px) var(--ph) clamp(56px,7vw,88px); }
+.anatomy-inner { max-width: 960px; margin: 0 auto; }
+.anatomy-eyebrow { font-family: var(--grot); font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c); margin-bottom: 18px; }
+.anatomy-title { font-family: var(--grot); font-size: clamp(28px,5vw,56px); font-weight: 700; line-height: 1.05; margin-bottom: 14px; letter-spacing: -0.03em; color: var(--white); }
+.anatomy-title em { background: var(--g); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: normal; }
+.anatomy-lead { font-size: 15px; color: rgba(255,255,255,0.45); line-height: 1.9; font-weight: 300; max-width: 560px; margin-bottom: 56px; }
+
+/* 3サイトカード */
+.site-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+.site-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.site-card-thumb { height: 120px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.thumb-1 { background: linear-gradient(135deg, #0D0D0D, #1A0033); }
+.thumb-2 { background: linear-gradient(135deg, #050510, #0A0A2E); }
+.thumb-3 { background: linear-gradient(135deg, #0A1628, #001A3D); }
+.thumb-emoji { font-size: 36px; position: relative; z-index: 1; }
+.thumb-label { position: absolute; bottom: 8px; left: 10px; font-family: var(--grot); font-size: 9px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; }
+.site-card-body { padding: 18px 16px; }
+.site-card-url { font-family: var(--grot); font-size: 9px; color: rgba(255,255,255,0.25); letter-spacing: 0.08em; margin-bottom: 8px; }
+.site-card-title { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+/* エッセンスタグ */
+.site-card-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+.site-tag { font-size: 9px; font-weight: 700; padding: 2px 10px; border-radius: 20px; }
+.tag-v { background: rgba(124,58,237,0.2); color: #A78BFA; border: 1px solid rgba(124,58,237,0.3); }
+.tag-f { background: rgba(236,72,153,0.2); color: #F9A8D4; border: 1px solid rgba(236,72,153,0.3); }
+.tag-c { background: rgba(6,182,212,0.2); color: #67E8F9; border: 1px solid rgba(6,182,212,0.3); }
+.tag-w { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.12); }
+.site-card-essence { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.7; font-weight: 300; }
+
+/* 統合矢印 */
+.synthesis { display: flex; align-items: center; justify-content: center; padding: 32px 0; gap: 20px; }
+.synthesis-dots { display: flex; gap: 6px; }
+.synthesis-dot { width: 10px; height: 10px; border-radius: 50%; }
+.synthesis-dot-1 { background: var(--v); }
+.synthesis-dot-2 { background: var(--f); }
+.synthesis-dot-3 { background: var(--c); }
+.synthesis-arrow { font-size: 20px; color: rgba(255,255,255,0.2); }
+.synthesis-result { font-family: var(--grot); font-size: 14px; font-weight: 700; color: var(--white); padding: 10px 24px; border: 1px solid rgba(255,255,255,0.15); border-radius: 24px; background: rgba(255,255,255,0.04); }
+
+/* ===== DESIGN RATIONALE ===== */
+.rationale { padding: clamp(56px,7vw,88px) var(--ph); background: var(--dark2); border-top: 1px solid rgba(124,58,237,0.15); }
+.rationale-inner { max-width: 960px; margin: 0 auto; }
+.rationale-eyebrow { font-family: var(--grot); font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--f); margin-bottom: 16px; }
+.rationale-title { font-family: var(--grot); font-size: clamp(22px,3.5vw,38px); font-weight: 700; color: var(--white); margin-bottom: 12px; line-height: 1.2; letter-spacing: -0.02em; }
+.rationale-lead { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.9; margin-bottom: 40px; font-weight: 300; max-width: 560px; }
+.rationale-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); }
+.rationale-item { background: var(--dark2); padding: 28px 22px; }
+.rationale-item-accent { display: block; width: 24px; height: 2px; border-radius: 1px; margin-bottom: 14px; }
+.rationale-item-label { font-family: var(--grot); font-size: 9px; color: rgba(255,255,255,0.25); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
+.rationale-item h3 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; line-height: 1.4; }
+.rationale-item p { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.75; font-weight: 300; }
+
+/* ===== FV EXPERIENCE ===== */
+.fv-section { position: relative; }
+.fv-label { background: rgba(124,58,237,0.15); border-top: 1px solid rgba(124,58,237,0.3); border-bottom: 1px solid rgba(124,58,237,0.3); padding: 12px var(--ph); display: flex; align-items: center; justify-content: space-between; }
+.fv-label-left { font-family: var(--grot); font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; display: flex; align-items: center; gap: 10px; }
+.fv-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; animation: blink 1.4s step-end infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.fv-label-right { font-size: 10px; color: rgba(255,255,255,0.2); }
+
+/* ===== MOCK FV ===== */
+.mock-fv {
+  min-height: 100vh; background: var(--dark); position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+
+/* 背景アニメーション */
+.fv-bg { position: absolute; inset: 0; }
+.fv-orb { position: absolute; border-radius: 50%; filter: blur(80px); animation: float 8s ease-in-out infinite; }
+.fv-orb-1 { width: 600px; height: 600px; background: rgba(124,58,237,0.25); left: -150px; top: -100px; animation-delay: 0s; }
+.fv-orb-2 { width: 500px; height: 500px; background: rgba(236,72,153,0.18); right: -100px; top: 200px; animation-delay: 3s; }
+.fv-orb-3 { width: 400px; height: 400px; background: rgba(6,182,212,0.15); left: 30%; bottom: -100px; animation-delay: 1.5s; }
+@keyframes float {
+  0%,100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-40px) scale(1.05); }
+}
+/* グリッド */
+.fv-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 48px 48px; }
+/* ノイズ風テクスチャ */
+.fv-noise { position: absolute; inset: 0; opacity: 0.02; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Mock Nav */
+.m-nav { display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(20px,4vw,56px); position: relative; z-index: 10; }
+.m-logo { font-family: var(--grot); font-size: 20px; font-weight: 700; color: var(--white); letter-spacing: -0.02em; }
+.m-logo span { background: var(--g); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.m-nav-links { display: flex; gap: 28px; }
+.m-nav-links a { font-size: 13px; color: rgba(255,255,255,0.55); text-decoration: none; font-weight: 500; }
+.m-nav-cta { background: var(--g); color: var(--white); font-size: 13px; font-weight: 700; padding: 10px 22px; border: none; cursor: pointer; font-family: var(--sans); border-radius: 24px; position: relative; }
+
+/* Hero本体 */
+.m-hero { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px clamp(20px,4vw,56px) 80px; position: relative; z-index: 1; }
+.m-hero-inner { text-align: center; max-width: 820px; }
+
+/* バッジ */
+.m-hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 7px 18px; margin-bottom: 32px; font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 500; }
+.m-hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--g); background: linear-gradient(135deg, var(--v), var(--f)); }
+
+/* グラデーションタイトル */
+.m-hero-title { font-family: var(--grot); font-size: clamp(32px,6vw,72px); font-weight: 700; line-height: 1.05; margin-bottom: 20px; letter-spacing: -0.03em; }
+.m-hero-title-line1 { color: var(--white); display: block; }
+.m-hero-title-line2 { background: var(--g); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; animation: gradShift 4s ease infinite; }
+@keyframes gradShift {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.m-hero-copy { font-size: clamp(14px,1.8vw,17px); color: rgba(255,255,255,0.45); line-height: 1.9; margin-bottom: 36px; font-weight: 300; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+.m-hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 52px; }
+.m-btn-main { background: var(--g); color: var(--white); font-size: 15px; font-weight: 700; padding: 15px 32px; border: none; cursor: pointer; font-family: var(--sans); border-radius: 32px; position: relative; }
+.m-btn-sub { background: rgba(255,255,255,0.07); color: var(--white); border: 1px solid rgba(255,255,255,0.15); font-size: 15px; padding: 14px 28px; cursor: pointer; font-family: var(--sans); border-radius: 32px; font-weight: 500; }
+
+/* スクロールインジケーター */
+.m-hero-scroll { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.m-hero-scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent); }
+.m-hero-scroll-label { font-size: 10px; color: rgba(255,255,255,0.25); letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* ティッカー */
+.ticker { overflow: hidden; border-top: 1px solid rgba(255,255,255,0.06); padding: 14px 0; background: rgba(255,255,255,0.02); position: relative; z-index: 1; }
+.ticker-track { display: flex; gap: 0; white-space: nowrap; animation: ticker 20s linear infinite; }
+.ticker-item { display: flex; align-items: center; gap: 20px; padding: 0 28px; font-family: var(--grot); font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.3); border-right: 1px solid rgba(255,255,255,0.08); white-space: nowrap; }
+.ticker-item em { background: var(--g); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: normal; font-weight: 700; }
+@keyframes ticker { 0%{ transform: translateX(0); } 100%{ transform: translateX(-50%); } }
+
+/* ===== MOCK NEXT SECTION ===== */
+.mock-next { background: var(--dark2); padding: 72px clamp(20px,4vw,56px); border-top: 1px solid rgba(255,255,255,0.05); }
+.mock-next-inner { max-width: 900px; margin: 0 auto; }
+.mock-next-eyebrow { font-family: var(--grot); font-size: 10px; color: var(--c); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px; }
+.mock-next-title { font-family: var(--grot); font-size: clamp(22px,3vw,36px); font-weight: 700; color: var(--white); margin-bottom: 10px; line-height: 1.2; letter-spacing: -0.02em; }
+.mock-next-lead { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 32px; line-height: 1.9; font-weight: 300; }
+.mock-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.mock-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 24px 18px; position: relative; overflow: hidden; }
+.mock-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+.mock-card-1::before { background: var(--g); }
+.mock-card-2::before { background: var(--g2); }
+.mock-card-3::before { background: linear-gradient(135deg, var(--f), var(--v)); }
+.mock-card-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+.mock-card-title { font-family: var(--grot); font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.mock-card-desc { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.75; font-weight: 300; }
+.mock-card-link { margin-top: 14px; font-size: 11px; font-weight: 700; color: var(--c); display: flex; align-items: center; gap: 4px; }
+
+/* ===== AI WORKFLOW ===== */
+.ai-section { padding: clamp(56px,7vw,88px) var(--ph); background: var(--dark); border-top: 1px solid rgba(255,255,255,0.05); }
+.ai-inner { max-width: 960px; margin: 0 auto; }
+.ai-eyebrow { font-family: var(--grot); font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--v); margin-bottom: 16px; }
+.ai-title { font-family: var(--grot); font-size: clamp(22px,3.5vw,38px); font-weight: 700; color: var(--white); margin-bottom: 12px; line-height: 1.2; letter-spacing: -0.02em; }
+.ai-lead { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.9; margin-bottom: 40px; font-weight: 300; max-width: 560px; }
+.ai-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.05); }
+.ai-step { background: var(--dark); padding: 28px 20px; position: relative; }
+.ai-step-num { font-family: var(--grot); font-size: 32px; font-weight: 700; line-height: 1; margin-bottom: 12px; }
+.ai-step-num-1 { background: var(--g); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.ai-step-num-2 { color: var(--f); }
+.ai-step-num-3 { color: var(--c); }
+.ai-step-num-4 { color: rgba(255,255,255,0.5); }
+.ai-step-tool { font-family: var(--grot); font-size: 9px; color: rgba(255,255,255,0.25); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+.ai-step h3 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 6px; line-height: 1.4; }
+.ai-step p { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.7; font-weight: 300; }
+
+/* ===== CLOSING ===== */
+.closing { background: var(--dark2); padding: clamp(56px,7vw,88px) var(--ph); border-top: 1px solid rgba(124,58,237,0.2); }
+.closing-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.closing-title { font-family: var(--grot); font-size: clamp(22px,3.5vw,38px); font-weight: 700; color: var(--white); margin-bottom: 12px; line-height: 1.2; letter-spacing: -0.02em; }
+.closing-title em { background: var(--g); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: normal; }
+.closing-sub { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 24px; line-height: 1.9; font-weight: 300; }
+.closing-list { display: flex; flex-direction: column; gap: 9px; }
+.closing-item { display: flex; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 300; }
+.closing-item::before { content: '✓'; background: var(--g); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; flex-shrink: 0; }
+
+.closing-box { background: rgba(124,58,237,0.08); border: 1px solid rgba(124,58,237,0.25); border-radius: 12px; padding: 28px; }
+.closing-box-bar { height: 2px; background: var(--g); border-radius: 1px; margin-bottom: 20px; }
+.closing-budget-label { font-family: var(--grot); font-size: 9px; color: rgba(255,255,255,0.25); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px; }
+.closing-budget { font-family: var(--grot); font-size: 38px; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 4px; }
+.closing-budget em { background: var(--g); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: normal; }
+.closing-budget small { font-size: 14px; color: rgba(255,255,255,0.25); font-weight: 300; }
+.closing-note { font-size: 11px; color: rgba(255,255,255,0.2); margin-bottom: 20px; }
+.closing-details { display: flex; flex-direction: column; gap: 9px; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 16px; }
+.closing-detail { display: flex; justify-content: space-between; }
+.closing-detail-label { font-family: var(--grot); font-size: 9px; color: rgba(255,255,255,0.25); letter-spacing: 0.12em; text-transform: uppercase; }
+.closing-detail-val { font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 700; }
+
+/* Footer */
+.foot { background: #040208; padding: 18px var(--ph); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.04); }
+.foot-brand { font-family: var(--grot); font-size: 12px; color: rgba(255,255,255,0.2); }
+.foot-brand em { background: var(--g); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: normal; }
+.foot-copy { font-size: 10px; color: rgba(255,255,255,0.1); }
+
+@media (max-width:680px) {
+  .metabar-right { display: none; }
+  .site-cards { grid-template-columns: 1fr; }
+  .rationale-grid { grid-template-columns: 1fr; }
+  .mock-cards { grid-template-columns: 1fr; }
+  .ai-steps { grid-template-columns: 1fr 1fr; }
+  .closing-inner { grid-template-columns: 1fr; }
+  .m-nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- META BAR -->
+<div class="metabar">
+  <div class="metabar-brand"><em>Kairos</em> ／ 長濱 愛 — myteams コーポレートサイト刷新提案書</div>
+  <div class="metabar-right">
+    <div class="metabar-item"><div class="metabar-label">Budget</div><div class="metabar-val">¥150,000〜（税抜）</div></div>
+    <div class="metabar-item"><div class="metabar-label">CMS</div><div class="metabar-val">WordPress</div></div>
+  </div>
+</div>
+
+<!-- ANATOMY: 参考サイト解剖 -->
+<div class="anatomy">
+  <div class="anatomy-inner">
+    <div class="anatomy-eyebrow">Site Analysis — 参考サイト解剖</div>
+    <h1 class="anatomy-title">
+      3つの参考サイトから<br>
+      <em>myteamsの世界観を設計する。</em>
+    </h1>
+    <p class="anatomy-lead">「参考サイトを真似る」のではなく「何が刺さっているのか」を分解し、myteamsにしかない文脈で再構築します。</p>
+
+    <div class="site-cards">
+      <div class="site-card">
+        <div class="site-card-thumb thumb-1">
+          <span class="thumb-emoji">🎯</span>
+          <span class="thumb-label">recruit.hr-career.jp</span>
+        </div>
+        <div class="site-card-body">
+          <div class="site-card-url">recruit.hr-career.jp</div>
+          <div class="site-card-title">カッコいいデザイン・色使い</div>
+          <div class="site-card-tags">
+            <span class="site-tag tag-v">ダークトーン</span>
+            <span class="site-tag tag-f">アクセント色</span>
+            <span class="site-tag tag-w">タイポ強調</span>
+          </div>
+          <div class="site-card-essence">ダーク背景に鮮やかなアクセントカラーを置くことで「格好よさ」と「情報の読みやすさ」を両立。大きなタイポグラフィが自信を表現している。</div>
+        </div>
+      </div>
+      <div class="site-card">
+        <div class="site-card-thumb thumb-2">
+          <span class="thumb-emoji">🎬</span>
+          <span class="thumb-label">studio15.co.jp</span>
+        </div>
+        <div class="site-card-body">
+          <div class="site-card-url">studio15.co.jp</div>
+          <div class="site-card-title">ダイナミックなFV・動画モーション</div>
+          <div class="site-card-tags">
+            <span class="site-tag tag-c">モーション</span>
+            <span class="site-tag tag-v">没入感</span>
+            <span class="site-tag tag-w">視線誘導</span>
+          </div>
+          <div class="site-card-essence">FVで動きを使うことで「このサービスは動いている・進化している」という印象を与える。静止画では伝わらないエネルギーをモーションが補完している。</div>
+        </div>
+      </div>
+      <div class="site-card">
+        <div class="site-card-thumb thumb-3">
+          <span class="thumb-emoji">⚡</span>
+          <span class="thumb-label">legaseed.co.jp</span>
+        </div>
+        <div class="site-card-body">
+          <div class="site-card-url">legaseed.co.jp</div>
+          <div class="site-card-title">ダイナミックなFV・動画モーション</div>
+          <div class="site-card-tags">
+            <span class="site-tag tag-f">強いメッセージ</span>
+            <span class="site-tag tag-c">余白設計</span>
+            <span class="site-tag tag-w">スクロール演出</span>
+          </div>
+          <div class="site-card-essence">スクロールに連動した演出で「次を見たい」という気持ちを継続させる。コピーの強さと動きの組み合わせでブランドの意志を伝えている。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="synthesis">
+      <div class="synthesis-dots">
+        <div class="synthesis-dot synthesis-dot-1"></div>
+        <div class="synthesis-dot synthesis-dot-2"></div>
+        <div class="synthesis-dot synthesis-dot-3"></div>
+      </div>
+      <div class="synthesis-arrow">→</div>
+      <div class="synthesis-result">3つのエッセンスを統合 → myteamsの世界観へ</div>
+    </div>
+  </div>
+</div>
+
+<!-- DESIGN RATIONALE -->
+<div class="rationale">
+  <div class="rationale-inner">
+    <div class="rationale-eyebrow">Design Direction — 設計方針</div>
+    <h2 class="rationale-title">myteams のために<br>決めた3つの設計方針</h2>
+    <p class="rationale-lead">参考サイトの「格好よさ」「モーション」「余白」を解剖した上で、myteamsのスタートアップらしさを加えた設計にします。</p>
+    <div class="rationale-grid">
+      <div class="rationale-item">
+        <span class="rationale-item-accent" style="background:linear-gradient(135deg,var(--v),var(--f))"></span>
+        <div class="rationale-item-label">Direction 01 / Color</div>
+        <h3>バイオレット×フクシア×シアンの動くグラデーション</h3>
+        <p>「ダーク×アクセントカラー」という方向性を継承しつつ、3色のグラデーションで「テクノロジー×人間らしさ×清潔感」を同時に表現します。</p>
+      </div>
+      <div class="rationale-item">
+        <span class="rationale-item-accent" style="background:linear-gradient(135deg,var(--f),var(--c))"></span>
+        <div class="rationale-item-label">Direction 02 / Motion</div>
+        <h3>FVで「生きているサイト」を体感させる</h3>
+        <p>浮遊するオーブ・アニメーションするグラデーションタイトル・スクロール連動の演出で、参考2サイトのダイナミックさをmyteamsの文脈で再現します。</p>
+      </div>
+      <div class="rationale-item">
+        <span class="rationale-item-accent" style="background:linear-gradient(135deg,var(--c),var(--v))"></span>
+        <div class="rationale-item-label">Direction 03 / Type</div>
+        <h3>Space Groteskで「スタートアップの自信」を表現</h3>
+        <p>丸みのあるジオメトリックサンセリフで「技術力×親しみやすさ」を両立。CLのリクエストの「丸みのあるボタンやカラー」とも整合します。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FV EXPERIENCE -->
+<div class="fv-section">
+  <div class="fv-label">
+    <div class="fv-label-left"><div class="fv-live-dot"></div>FV EXPERIENCE — ファーストビューをそのまま体験してください</div>
+    <div class="fv-label-right">// Scroll ↓ で全体を確認できます</div>
+  </div>
+
+  <div class="mock-fv">
+    <div class="fv-bg">
+      <div class="fv-orb fv-orb-1"></div>
+      <div class="fv-orb fv-orb-2"></div>
+      <div class="fv-orb fv-orb-3"></div>
+    </div>
+    <div class="fv-grid"></div>
+    <div class="fv-noise"></div>
+
+    <!-- Nav -->
+    <nav class="m-nav">
+      <div class="m-logo">my<span>teams</span></div>
+      <div class="m-nav-links">
+        <a href="#">サービス</a>
+        <a href="#">実績</a>
+        <a href="#">チーム</a>
+        <a href="#">採用</a>
+      </div>
+      <button class="m-nav-cta">お問い合わせ</button>
+    </nav>
+
+    <!-- Hero -->
+    <div class="m-hero">
+      <div class="m-hero-inner">
+        <div class="m-hero-badge">
+          <div class="m-hero-badge-dot"></div>
+          スタートアップ × テクノロジー
+        </div>
+        <h1 class="m-hero-title">
+          <span class="m-hero-title-line1">チームの力を、</span>
+          <span class="m-hero-title-line2">最大化する。</span>
+        </h1>
+        <p class="m-hero-copy">myteamsは、チームが本来の力を発揮できる環境をつくるためのサービスを提供しています。テクノロジーと人の力を組み合わせ、あなたのビジネスを次のステージへ。</p>
+        <div class="m-hero-btns">
+          <button class="m-btn-main">サービスを見る</button>
+          <button class="m-btn-sub">資料ダウンロード</button>
+        </div>
+        <div class="m-hero-scroll">
+          <div class="m-hero-scroll-line"></div>
+          <div class="m-hero-scroll-label">Scroll</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="ticker">
+      <div class="ticker-track">
+        <span class="ticker-item">AI活用 <em>×</em> Web Design</span>
+        <span class="ticker-item">FV Motion <em>×</em> WordPress</span>
+        <span class="ticker-item">Startup <em>×</em> Corporate</span>
+        <span class="ticker-item">UI/UX <em>×</em> Implementation</span>
+        <span class="ticker-item">Kairos <em>×</em> myteams</span>
+        <span class="ticker-item">AI活用 <em>×</em> Web Design</span>
+        <span class="ticker-item">FV Motion <em>×</em> WordPress</span>
+        <span class="ticker-item">Startup <em>×</em> Corporate</span>
+        <span class="ticker-item">UI/UX <em>×</em> Implementation</span>
+        <span class="ticker-item">Kairos <em>×</em> myteams</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FVの次のセクション -->
+  <div class="mock-next">
+    <div class="mock-next-inner">
+      <div class="mock-next-eyebrow">Services</div>
+      <h2 class="mock-next-title">myteamsができること</h2>
+      <p class="mock-next-lead">FV以降のセクションも、モーション×余白×グラデーションの世界観を継続させます。</p>
+      <div class="mock-cards">
+        <div class="mock-card mock-card-1">
+          <span class="mock-card-icon">🚀</span>
+          <div class="mock-card-title">サービス名 A</div>
+          <div class="mock-card-desc">サービスの概要をここに記載します。ヒアリング後に実際のコピーに差し替えます。</div>
+          <div class="mock-card-link">詳しく見る →</div>
+        </div>
+        <div class="mock-card mock-card-2">
+          <span class="mock-card-icon">💡</span>
+          <div class="mock-card-title">サービス名 B</div>
+          <div class="mock-card-desc">サービスの概要をここに記載します。ヒアリング後に実際のコピーに差し替えます。</div>
+          <div class="mock-card-link">詳しく見る →</div>
+        </div>
+        <div class="mock-card mock-card-3">
+          <span class="mock-card-icon">🤝</span>
+          <div class="mock-card-title">サービス名 C</div>
+          <div class="mock-card-desc">サービスの概要をここに記載します。ヒアリング後に実際のコピーに差し替えます。</div>
+          <div class="mock-card-link">詳しく見る →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI WORKFLOW -->
+<div class="ai-section">
+  <div class="ai-inner">
+    <div class="ai-eyebrow">AI Workflow — AI活用の具体的な方法</div>
+    <h2 class="ai-title">AIをどう使うか</h2>
+    <p class="ai-lead">「AIに丸投げ」ではなく「AIで速く・人間で精度を上げる」ワークフローで制作します。</p>
+    <div class="ai-steps">
+      <div class="ai-step">
+        <div class="ai-step-num ai-step-num-1">01</div>
+        <div class="ai-step-tool">Midjourney / Firefly</div>
+        <h3>ビジュアル素材の高速生成</h3>
+        <p>ストック写真では出ない「myteamsらしい世界観」の素材をAI生成で高速に作ります。方向性の確認も早くなります。</p>
+      </div>
+      <div class="ai-step">
+        <div class="ai-step-num ai-step-num-2">02</div>
+        <div class="ai-step-tool">Figma AI / Framer</div>
+        <h3>UIの叩き台を即日出す</h3>
+        <p>AIでラフを高速生成し、人間の判断でUI/UXを精査。「最初の案」を早く出すことでフィードバックサイクルを短縮します。</p>
+      </div>
+      <div class="ai-step">
+        <div class="ai-step-num ai-step-num-3">03</div>
+        <div class="ai-step-tool">GSAP / CSS Animation</div>
+        <h3>FVモーションの実装</h3>
+        <p>浮遊オーブ・グラデーションアニメーション・スクロール連動演出をコーディングで実装。動画より軽量で管理しやすい実装です。</p>
+      </div>
+      <div class="ai-step">
+        <div class="ai-step-num ai-step-num-4">04</div>
+        <div class="ai-step-tool">WordPress + ACF</div>
+        <h3>更新しやすい実装で納品</h3>
+        <p>WordPressにカスタムフィールドを組み合わせ、非エンジニアでも更新できる管理画面を構築して納品します。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="closing-inner">
+    <div>
+      <h2 class="closing-title">デザインの<em>次のステージ</em>へ。</h2>
+      <p class="closing-sub">参考サイトの世界観を理解した上で、myteamsらしいビジュアルに再構築します。デザイン〜WordPress実装まで一気通貫で対応します。</p>
+      <div class="closing-list">
+        <div class="closing-item">スタートアップ・コーポレートサイトの制作実績あり</div>
+        <div class="closing-item">AI（Midjourney・Figma AI）を実務で活用中</div>
+        <div class="closing-item">FVモーション（CSS Animation・GSAP）実装可</div>
+        <div class="closing-item">Figmaデザイン＋WordPress実装まで一気通貫</div>
+        <div class="closing-item">PC・SP UI/UX設計からご提案</div>
+        <div class="closing-item">ポートフォリオ：kairos-epsilon.github.io/kairos-portfolio/</div>
+      </div>
+    </div>
+    <div>
+      <div class="closing-box">
+        <div class="closing-box-bar"></div>
+        <div class="closing-budget-label">Proposed Budget</div>
+        <div class="closing-budget"><em>¥150,000</em>〜<small>（税抜）</small></div>
+        <div class="closing-note">// 構成案・参考サイト確認後に正式お見積もりを提出</div>
+        <div class="closing-details">
+          <div class="closing-detail"><span class="closing-detail-label">対応範囲</span><span class="closing-detail-val">デザイン〜WP実装</span></div>
+          <div class="closing-detail"><span class="closing-detail-label">デザイン</span><span class="closing-detail-val">Figma納品</span></div>
+          <div class="closing-detail"><span class="closing-detail-label">CMS</span><span class="closing-detail-val">WordPress</span></div>
+          <div class="closing-detail"><span class="closing-detail-label">モーション</span><span class="closing-detail-val">FVアニメ実装込み</span></div>
+          <div class="closing-detail"><span class="closing-detail-label">AI活用</span><span class="closing-detail-val">画像生成・UI補助</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="foot-brand"><em>Kairos</em> ／ 長濱 愛</div>
+  <div class="foot-copy">© 2026 Kairos. All rights reserved.</div>
+</div>
+
+</body>
+</html>
